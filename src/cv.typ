@@ -80,7 +80,7 @@
         clip: true,
         stroke: 2pt + white,
       )[
-        #place(top + center, image("kasper.jpg", width: 160pt, height: 200pt))
+        #place(top + center, image("kasper.jpg", width: 100pt, height: 120pt))
       ]
     ]
 
