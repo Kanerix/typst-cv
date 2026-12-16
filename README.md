@@ -1,7 +1,7 @@
 # Typst CV
 
 Kasper Jønsson's A4 CV uses the portfolio's Recursive typeface, blue and rust
-accents, and numbered sections. All CV sources, fonts, build scripts and
+accents, and timeline layout. All CV sources, fonts, build scripts and
 exports live in this repository. The portfolio links to the
 [latest CV release](https://github.com/Kanerix/typst-cv/releases/latest);
 it does not compile or host the CV attachments.

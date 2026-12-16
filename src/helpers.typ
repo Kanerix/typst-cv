@@ -22,21 +22,15 @@
   body,
 )
 
-#let section-title(number, title) = block(
+#let section-title(title) = block(
   width: 100%,
   above: 24pt,
   below: 18pt,
   breakable: false,
 )[
   #line(length: 100%, stroke: 0.6pt + rule)
-  #pad(top: 14pt)[
-    #grid(
-      columns: (124pt, 1fr),
-      column-gutter: 14pt,
-      align: left + horizon,
-      label(number + " / Background"),
-      heading(level: 2, text(size: 18pt, weight: 550, title)),
-    )
+  #pad(top: 14pt, left: 138pt)[
+    #heading(level: 2, text(size: 18pt, weight: 550, title))
   ]
 ]
 

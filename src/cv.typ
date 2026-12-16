@@ -78,10 +78,10 @@
   link(linkedin, text(size: 9pt, "LinkedIn / kanerix")),
 )
 
-#section-title("01", "Experience")
+#section-title("Experience")
 #include "jobs.typ"
 
-#section-title("02", "Education")
+#section-title("Education")
 #include "education.typ"
 
 #invisible-text[
