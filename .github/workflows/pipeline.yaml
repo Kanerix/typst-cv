@@ -23,15 +23,21 @@ jobs:
 
       - name: Setup Typst
         uses: typst-community/setup-typst@v4
+        with:
+          typst-version: '0.15.1'
 
-      - name: Compile CV to PDF
-        run: typst compile --font-path Poppins src/cv.typ cv.pdf
+      - name: Compile both CV versions
+        run: sh build.sh
 
-      - name: Upload PDF artifact
+      - name: Upload CV artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: cv-pdf
-          path: cv.pdf
+          name: cv-exports
+          path: |
+            cv.pdf
+            cv.svg
+            cv-traditional.pdf
+            cv-traditional.svg
 
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
@@ -39,8 +45,12 @@ jobs:
           tag_name: v${{ steps.version.outputs.version }}
           name: v${{ steps.version.outputs.version }}
           body: |
-            Automated CV build for version `v${{ steps.version.outputs.version }}`.
-          files: cv.pdf
+            Modern and traditional CVs in PDF and SVG formats.
+          files: |
+            cv.pdf
+            cv.svg
+            cv-traditional.pdf
+            cv-traditional.svg
           draft: false
           prerelease: false
           make_latest: true

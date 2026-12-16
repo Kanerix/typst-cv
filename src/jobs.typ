@@ -1,18 +1,17 @@
 #import "helpers.typ": entry
 
 #entry(
-  title: "Student Worker",
+  title: "Student Worker, AI & Data Platform Engineer",
   subtitle: "Egmont",
   location: "Copenhagen",
-  date: "Nov 2023 – Current",
+  date: "Nov 2023 to Present",
   description: [
-   - *Process Automation* – Designed and developed multiple internal
-     automation workflows, reducing manual workload and improving
-     operational efficiency across departments
-   - *AI Image & Video Platform* – Played a key role in building a company-wide
-     AI image and video generation/processing platform, enabling teams across
-     Egmont to leverage cutting-edge AI tools
-   - *Platform Engineering* – Contributed to the development and maintenance
-     of the AI & Data platform infrastructure
+    - Develop internal automation workflows to replace manual tasks and
+      support day-to-day work across the organisation.
+    - Contribute to a company-wide AI platform, supporting the development
+      of shared AI capabilities for Egmont’s teams.
+    - Help develop and maintain the AI & Data platform infrastructure,
+      working across application development and the systems supporting it.
   ],
+  tags: ("Python", "TypeScript", "Docker", "Rust", "AI/ML"),
 )

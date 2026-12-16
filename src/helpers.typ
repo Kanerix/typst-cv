@@ -1,61 +1,74 @@
-#let bg       = rgb("#fff8f2")
-#let fg       = rgb("#333333")
-#let muted    = rgb("#777777")
-#let primary  = rgb("#d7b299")
+#let bg = rgb("#edf1f5")
+#let fg = rgb("#172536")
+#let muted = rgb("#526174")
+#let primary = rgb("#3156c8")
+#let accent = rgb("#b34e2c")
+#let rule = rgb("#cdd6df")
+#let variant = sys.inputs.at("variant", default: "modern")
+#assert(("modern", "traditional").contains(variant), message: "CV variant must be modern or traditional")
+#let traditional = variant == "traditional"
 
-#let section-title(title) = {
-  v(10pt)
-  text(size: 13pt, weight: "bold", fill: primary, upper(title))
-  v(-2pt)
-  line(length: 100%, stroke: 0.75pt + primary)
-  v(4pt)
-}
-
-#let entry(title: "", subtitle: "", location: "", date: "", description: []) = {
-  grid(
-    columns: (1fr, auto),
-    text(weight: "bold", size: 10.5pt, title),
-    align(right, text(size: 9pt, fill: muted, date)),
-  )
-  if subtitle != "" {
-    text(style: "italic", size: 9.5pt, fill: muted, [#subtitle, #location])
-    linebreak()
-  }
-  v(2pt)
-  description
-}
-
-#let sidebar-section(title) = {
-  v(10pt)
-  text(size: 11pt, weight: "bold", fill: white, upper(title))
-  v(-2pt)
-  line(length: 100%, stroke: 0.75pt + white.transparentize(40%))
-  v(4pt)
-}
-
-#let sidebar-item(icon, body) = {
-  text(size: 9pt, fill: white.transparentize(10%), [#icon #body])
-  linebreak()
-  v(2pt)
-}
-
-#let sidebar-item-link(icon, body, href) = {
-  link(href, text(size: 9pt, fill: white.transparentize(10%), [#icon #body]))
-  linebreak()
-  v(2pt)
-}
-
-#let invisible-text(body) = {
-  set text(size: 0pt, fill: rgb(0, 0, 0, 0))
+#let invisible-text(body) = place(top + left, {
+  set text(size: 1pt, fill: rgb(0, 0, 0, 0))
+  set par(spacing: 0pt)
   body
-}
+})
 
-#let skill-bar(name, level) = {
-  text(size: 9pt, fill: white, name)
-  v(2pt)
-  box(width: 100%, height: 5pt, {
-    place(rect(width: 100%, height: 5pt, fill: white.transparentize(70%), radius: 2pt))
-    place(rect(width: level, height: 5pt, fill: white, radius: 2pt))
-  })
-  v(6pt)
-}
+#let label(body) = text(
+  size: 8pt,
+  fill: muted,
+  tracking: 0.03em,
+  variations: (MONO: 1, CASL: 0, CRSV: 0),
+  body,
+)
+
+#let section-title(number, title) = block(
+  width: 100%,
+  above: 24pt,
+  below: 18pt,
+  breakable: false,
+)[
+  #line(length: 100%, stroke: 0.6pt + rule)
+  #pad(top: 14pt)[
+    #grid(
+      columns: (124pt, 1fr),
+      column-gutter: 14pt,
+      align: left + horizon,
+      label(number + " / Background"),
+      heading(level: 2, text(size: 18pt, weight: 550, title)),
+    )
+  ]
+]
+
+#let entry(title: "", subtitle: "", location: "", date: "", description: [], tags: ()) = block(
+  width: 100%,
+  breakable: false,
+  above: 0pt,
+  below: 24pt,
+)[
+  #grid(
+    columns: (104pt, 6pt, 1fr),
+    column-gutter: 14pt,
+    row-gutter: 10pt,
+    align: (x, y) => left + if y == 0 { horizon } else { top },
+    label(date),
+    circle(width: 6pt, height: 6pt, fill: accent, stroke: none),
+    heading(level: 3, text(size: 13pt, weight: 550, title)),
+    [],
+    grid.cell(colspan: 2)[
+      #pad(left: 3pt)[
+        #block(inset: (left: 17pt), stroke: (left: 0.6pt + rule))[
+          #stack(
+            dir: ttb,
+            spacing: 12pt,
+            text(fill: primary, size: 9.5pt)[#subtitle#if location != "" [, #location]],
+            text(fill: muted, description),
+            if tags.len() > 0 {
+              label(tags.map(tag => box(tag)).join(" / "))
+            },
+          )
+        ]
+      ]
+    ],
+  )
+]

@@ -3,26 +3,32 @@
 #entry(
   title: "B.Sc. Software Development",
   subtitle: "IT University of Copenhagen",
-  location: "Copenhagen",
-  date: "2023 Aug – 2027 Jun",
+  date: "Aug 2023 to Jun 2027",
   description: [
-    Currently pursuing a Bachelor of Science in Software Development at the IT
-    University of Copenhagen, one of Denmark's leading universities specializing
-    in IT and technology. The program provides a strong foundation in both
-    theoretical and practical aspects of software development
+    Studying the full software engineering lifecycle, from analysis and
+    architecture to implementation, testing and maintenance. The programme
+    combines computer science foundations with team-based projects and
+    collaboration with companies. Its technical core covers how software
+    components are organised, how systems communicate, and how data is stored
+    and processed.
   ],
+  tags: (
+    "Software Architecture",
+    "Distributed Systems",
+    "Database Systems",
+
+    "Security",
+  ),
 )
 
 #entry(
-  title: "Computer Science",
+  title: "Higher Technical Examination (HTX)",
   subtitle: "Københavns Mediegymnasium",
-  location: "Copenhagen",
-  date: "2020 Aug – 2023 Jun",
+  date: "Aug 2020 to Jun 2023",
   description: [
-    Completed the Higher Technical Examination (HTX) at Next Københavns
-    Mediegymnasium, a Danish upper secondary education program with a strong
-    emphasis on technology, science and computer science. The program provided a
-    solid technical foundation and prepared for further studies within IT and
-    engineering
+    Completed a technically focused upper secondary programme covering
+    technology, computer science and mathematics. This provided the foundation
+    for further study in Software Development.
   ],
+  tags: ("Computer Science", "Technology", "Mathematics"),
 )

@@ -1,118 +1,107 @@
-# 📄 Typst CV
+# Typst CV
 
-A clean, two-column CV built with [Typst](https://typst.app/) — featuring a slim sidebar for profile picture, contact details, and skills, alongside a wider main section for experience and education.
+Kasper Jønsson's A4 CV uses the portfolio's Recursive typeface, blue and rust
+accents, and numbered sections. All CV sources, fonts, build scripts and
+exports live in this repository. The portfolio links to the
+[latest CV release](https://github.com/Kanerix/typst-cv/releases/latest);
+it does not compile or host the CV attachments.
 
-## Preview
+## Versions
 
-The latest compiled PDF is available as a [GitHub Release](../../releases/latest).
+Both versions share the content in `src/` and the same aligned timeline:
 
-> [!NOTE]
-> This link will always reference the latest release of your CV on GitHub.
->
-> Direct download: [https://github.com/Kanerix/typst-cv/releases/latest/download/cv.pdf](https://github.com/Kanerix/typst-cv/releases/latest/download/cv.pdf)
+- Modern: no portrait, a cool paper background and expressive headings.
+  Exported as `cv.pdf` and `cv.svg`.
+- Traditional: a portrait, white paper and upright headings. Exported as
+  `cv-traditional.pdf` and `cv-traditional.svg`. The portrait is bundled from
+  `src/pfp.webp`, a local copy of the website's `src/lib/images/pfp.webp`, and
+  embedded in both exports.
 
-## Project Structure
+The modern version is the default when compiling without a `variant` input.
+The invisible review note is retained in both versions.
 
-```
-typst-cv/
-├── src/
-│   ├── cv.typ             # Main CV layout
-│   ├── helpers.typ        # Shared functions & colour palette
-│   ├── jobs.typ           # Work experience entries
-│   ├── education.typ      # Education entries
-│   ├── summary.typ        # Profile summary
-│   └── kasper.jpg         # Profile picture
-├── Poppins/               # Poppins font family (.ttf files)
-├── .github/
-│   └── workflows/
-│       └── pipeline.yaml  # CI: compile PDF & create GitHub release
-├── VERSION                # Current release version
-├── LICENSE                # Apache 2.0
-└── README.md
-```
+## Browser access
 
-## Getting Started
+Download either version from the
+[release page](https://github.com/Kanerix/typst-cv/releases/latest).
 
-### Prerequisites
+- PDF: embedded fonts, selectable text and clickable links. Readers do not
+  need to install Recursive or Typst. Browsers without PDF viewing can
+  download it instead.
+- SVG: a standalone vector page with lettering drawn as paths. Browsers can
+  display it without fonts, JavaScript or a PDF plug-in. It retains its
+  appearance when opened locally or offline, but its lettering cannot be
+  selected or read by a screen reader. Use PDF for accessible text.
 
-- [Typst](https://github.com/typst/typst) (v0.12+)
+The exports have no remote fonts, images or other rendering dependencies.
+Following external links requires an internet connection. No document format
+can guarantee support in every historical browser. The portfolio's HTML
+resume is a readable alternative if a browser cannot display either format.
 
-### Compile Locally
+## Build
 
-```sh
-typst compile --font-path Poppins src/cv.typ cv.pdf
-```
-
-Or use watch mode for live reloading while editing:
+Install [Typst CLI 0.15.1](https://github.com/typst/typst/releases/tag/v0.15.1).
+Run from this directory, `typst-cv/` when checked out beside the portfolio:
 
 ```sh
-typst watch --font-path Poppins src/cv.typ cv.pdf
+sh build.sh
 ```
 
-The `--font-path Poppins` flag tells Typst where to find the bundled [Poppins](https://fonts.google.com/specimen/Poppins) font files.
+The script writes all four exports to this directory. Generated attachments
+are ignored by Git. Node.js and pnpm are not required for the CV build.
 
-## Customisation
-
-### Content
-
-The CV content is split into separate files under `src/` for easy editing:
-
-| File            | Contents                          |
-| --------------- | --------------------------------- |
-| `cv.typ`        | Page layout, name, and sidebar    |
-| `summary.typ`   | Profile summary paragraph         |
-| `jobs.typ`      | Work experience entries           |
-| `education.typ` | Education entries                 |
-| `helpers.typ`   | Shared helper functions & colours |
-
-To add a new job or education entry, use the `entry` function in the respective file:
-
-```typ
-#entry(
-  title: "Job Title",
-  subtitle: "Company Name",
-  date: "Jan 2023 – Present",
-  description: [
-    - Accomplishment one.
-    - Accomplishment two.
-  ],
-)
-```
-
-### Colours
-
-The colour palette is defined at the top of `src/helpers.typ`:
-
-```typ
-#let bg      = rgb("#fff8f2")   // Page background
-#let fg      = rgb("#333333")   // Main text colour
-#let muted   = rgb("#777777")   // Subtle/secondary text
-#let primary = rgb("#d7b299")   // Sidebar & headings
-```
-
-### Profile Picture
-
-The profile picture is displayed in a circular clip in the sidebar. To adjust the zoom and position, modify the `place` call in `src/cv.typ`:
-
-- **Zoom in/out** — increase or decrease the `width` value.
-
-## CI/CD
-
-A GitHub Actions workflow (`.github/workflows/pipeline.yaml`) automatically:
-
-1. **Triggers** when the `VERSION` file is changed (or via manual dispatch).
-2. **Compiles** the CV to PDF using Typst.
-3. **Creates a GitHub Release** tagged with the version from `VERSION`, with the PDF attached.
-
-To create a new release, simply bump the version in `VERSION` and push:
+To build only one version or format, run the corresponding command:
 
 ```sh
-echo "1.0.0" > VERSION
-git add VERSION
-git commit -m "Release v1.0.0"
-git push
+typst compile --ignore-system-fonts --font-path fonts --input variant=modern src/cv.typ cv.pdf
+typst compile --ignore-system-fonts --font-path fonts --input variant=modern src/cv.typ cv.svg
+typst compile --ignore-system-fonts --font-path fonts --input variant=traditional src/cv.typ cv-traditional.pdf
+typst compile --ignore-system-fonts --font-path fonts --input variant=traditional src/cv.typ cv-traditional.svg
 ```
 
-## License
+The bundled `fonts/Recursive.ttf` is the Recursive variable font from
+[Google Fonts](https://github.com/google/fonts/tree/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/recursive).
+Its SIL Open Font Licence is in `fonts/OFL.txt`. Compilation ignores system
+fonts to avoid differences between development machines and CI. The PDF
+embeds font subsets, while the SVG stores glyph outlines.
 
-This project is licensed under the [Apache License 2.0](LICENSE).
+## Editing
+
+- `src/cv.typ`: page layout, heading, contact links and document metadata.
+- `src/helpers.typ`: palette, labels and timeline entries.
+- `src/summary.typ`: introduction.
+- `src/jobs.typ`: experience and technologies.
+- `src/education.typ`: education.
+
+The bachelor description and topic labels use ITU's official
+[Software Development programme overview](https://en.itu.dk/Programmes/BSc-Programmes/Software-Development).
+They describe programme content, not a record of completed courses or chosen
+electives.
+
+The layout uses explicit gaps between the name and role, section headings,
+entry titles, organisations, descriptions and technical labels. Technical
+labels stay together when wrapping. Both versions use the same body text
+size and keep each timeline entry on one page. The invisible review note is
+positioned outside the content flow so it does not affect visible spacing.
+
+Keep content and references aligned with the portfolio's resume, about and
+contact pages. The PDF layout is A4. If added content creates multiple pages,
+give SVG output a page-number pattern such as `cv-{p}.svg` and update the
+release workflow's attachment paths.
+
+## Publishing
+
+In the `Kanerix/typst-cv` repository, `.github/workflows/pipeline.yaml` runs
+when `VERSION` changes or through manual dispatch. It installs Typst 0.15.1,
+runs `build.sh`, and attaches both versions in PDF and SVG to a GitHub release
+named from `VERSION`. Use a new version number for each release.
+
+GitHub runs this workflow only when it is at the CV repository's root, not
+when nested inside the portfolio checkout. The portfolio deployment uses its
+own workflow and does not depend on Typst. Creating local exports does not
+publish a release; the CV changes must be pushed separately when ready.
+
+## Licence
+
+The template is licensed under [Apache 2.0](LICENSE). Bundled fonts retain
+their own licences.
